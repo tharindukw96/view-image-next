@@ -1,0 +1,16 @@
+{
+  "name": "view-image-next",
+  "version": "1.0.0",
+  "description": "Rewrite of the View Image extension for Google Images",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "manifest": "node scripts/build-manifest.js",
+    "build": "node scripts/build-manifest.js && node tools/build-live-check.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
