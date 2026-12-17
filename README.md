@@ -1,6 +1,8 @@
-# View Image (next)
+# Originally – View Image Button for Google Images
 
-A rewrite of the abandoned [View Image](https://github.com/bijij/ViewImage) extension for Google Images.
+Open the original, full-size image on Google Images in one click. A rewrite of the abandoned [View Image](https://github.com/bijij/ViewImage) extension.
+
+*Originally is an independent project. It is not affiliated with, endorsed by, or sponsored by Google. Google Images is a trademark of Google LLC.*
 
 **Status: week 2 done.** The View image button works in Chrome and Firefox. Week 1 built the URL finder; week 2 added the button row, Search by image, the size label, settings, translations and store packages.
 
@@ -105,9 +107,11 @@ Run `npm install` and `npm run build` once after cloning: `manifest.json`, `bund
 
 **Firefox check:** `npm run lint:firefox` runs Mozilla's add-on checker (`web-ext lint`), the same one addons.mozilla.org runs on upload. Current result: 0 errors, 0 warnings, 0 notices.
 
-**Store packages:** `npm run package` writes `dist/view-image-next-<version>-chrome.zip` (Chrome Web Store, Edge Add-ons) and `-firefox.zip` (addons.mozilla.org).
+**Store packages:** `npm run package` writes `dist/originally-<version>-chrome.zip` (Chrome Web Store, Edge Add-ons) and `-firefox.zip` (addons.mozilla.org).
 
 **Load in Chrome:** go to `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and pick this folder. After `npm run build`, click reload on the extension.
+
+**Firefox add-on ID:** `originally@thorincode12`. Don't change it after the first upload to addons.mozilla.org: Mozilla ties the add-on and its users to this ID.
 
 **Load in Firefox (128+):** go to `about:debugging` → This Firefox → **Load Temporary Add-on**, and pick `dist/firefox/manifest.json`. Use a normal window; temporary add-ons don't run in private windows.
 

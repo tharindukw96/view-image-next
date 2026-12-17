@@ -76,3 +76,15 @@ test('reset restores every default', () => {
     assert.equal(field(doc, 'showSize').checked, true);
     assert.equal(field(doc, 'viewButtonText').value, '');
 });
+
+test('store limits: names and description fit Chrome and Firefox', () => {
+    require('child_process').execSync('node scripts/build-manifest.js', { cwd: root, stdio: 'ignore' });
+    const chrome = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+    const firefox = JSON.parse(fs.readFileSync(path.join(root, 'dist/firefox/manifest.json'), 'utf8'));
+    assert.ok(chrome.name.length <= 75, 'Chrome name ' + chrome.name.length);
+    assert.ok(firefox.name.length <= 45, 'Firefox name ' + firefox.name.length);
+    assert.ok(chrome.short_name.length <= 12, 'short_name ' + chrome.short_name.length);
+    assert.ok(chrome.description.length <= 132, 'description ' + chrome.description.length);
+    assert.equal(firefox.browser_specific_settings.gecko.id, 'originally@thorincode12');
+    assert.match(firefox.browser_specific_settings.gecko.id, /^[a-zA-Z0-9-._]*@[a-zA-Z0-9-._]+$/);
+});

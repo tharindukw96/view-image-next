@@ -1,5 +1,5 @@
 /*
- * View Image (next) — URL finder.
+ * Originally — URL finder.
  *
  * Finds the original (full-size) URL of a Google Images result without
  * relying on Google's obfuscated class names or fixed positions inside

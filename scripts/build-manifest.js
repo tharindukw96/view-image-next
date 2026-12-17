@@ -42,12 +42,13 @@ fs.writeFileSync(path.join(root, 'bundle', 'build-id.txt'), buildId);
 const icons = { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' };
 const manifest = {
     manifest_version: 3,
-    name: 'View Image (next)',
+    name: 'Originally – View Image Button for Google Images',
+    short_name: 'Originally',
     version: pkg.version,
-    description: 'Adds a working "View image" button to Google Images.',
+    description: 'Open the original, full-size image on Google Images in one click. Shows the image size and adds Search by image.',
     default_locale: 'en',
     icons,
-    action: { default_icon: icons, default_title: 'View Image (next)', default_popup: 'options/options.html' },
+    action: { default_icon: icons, default_title: 'Originally', default_popup: 'options/options.html' },
     options_ui: { page: 'options/options.html', open_in_tab: false },
     permissions: ['storage'],
     content_scripts: [
@@ -63,9 +64,11 @@ fs.writeFileSync(path.join(root, 'manifest.json'), JSON.stringify(manifest, null
 
 // Firefox: needs an add-on id; "world": "MAIN" content scripts need Firefox 128+.
 // The dev reloader is Chrome-only (Firefox reloads from about:debugging).
+// Firefox caps the manifest name at 45 characters (Chrome: 75).
 const ff = Object.assign({}, manifest, {
+    name: 'Originally – View Image for Google Images',
     browser_specific_settings: { gecko: {
-        id: 'view-image-next@example.org',
+        id: 'originally@thorincode12',
         strict_min_version: '128.0',
         // Firefox's data-collection disclosure: this add-on collects nothing.
         data_collection_permissions: { required: ['none'] }

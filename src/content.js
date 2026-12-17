@@ -67,7 +67,7 @@
             document.body.appendChild(badge);
         }
         if (badge) {
-            badge.textContent = 'View Image (next) debug\n' +
+            badge.textContent = 'Originally debug\n' +
                 'resolved ' + resolved + ' / ' + tiles.size + ' tiles' +
                 '  (records ' + index.size + ', from network ' + fromNetwork + ')\n' +
                 'preview: ' + (root.getAttribute('data-vin-panel') || 'none') +

@@ -1,6 +1,6 @@
 # Makes store-ready zips from a normal (non-dev) build:
-#   dist/view-image-next-<version>-chrome.zip   (Chrome Web Store, Edge Add-ons)
-#   dist/view-image-next-<version>-firefox.zip  (addons.mozilla.org)
+#   dist/originally-<version>-chrome.zip   (Chrome Web Store, Edge Add-ons)
+#   dist/originally-<version>-firefox.zip  (addons.mozilla.org)
 # Run via: npm run package
 import json, os, sys, zipfile
 
@@ -24,7 +24,7 @@ def add(z, base, rel):
 
 os.makedirs(os.path.join(root, 'dist'), exist_ok=True)
 for target, base in (('chrome', root), ('firefox', os.path.join(root, 'dist', 'firefox'))):
-    out = os.path.join(root, 'dist', f'view-image-next-{version}-{target}.zip')
+    out = os.path.join(root, 'dist', f'originally-{version}-{target}.zip')
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
         for rel in INCLUDE:
             src_base = root if rel == 'LICENSE-original-ViewImage' else base
