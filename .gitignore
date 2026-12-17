@@ -3,3 +3,4 @@ bundle/
 dist/
 manifest.json
 test/captures/*.json
+store/raw/
