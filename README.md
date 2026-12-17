@@ -124,6 +124,13 @@ Run `npm install` and `npm run build` once after cloning: `manifest.json`, `bund
 - `tools/live-check-auto.js`: same as the live check, but scrolls through the results first.
 - `tools/capture-fixture.js`: paste into DevTools to download a real capture (`.json.gz`). Put it in `test/captures/` and the tests will check it.
 
+## Release
+
+- Chrome Web Store: every field is ready to paste in [`store/chrome-listing.md`](store/chrome-listing.md); upload `dist/originally-<version>-chrome.zip`.
+- Privacy policy: [`store/privacy-policy.md`](https://github.com/tharindukw96/view-image-next/blob/main/store/privacy-policy.md).
+- Support: [https://github.com/tharindukw96/view-image-next/issues](https://github.com/tharindukw96/view-image-next/issues).
+- Store images: `python3 scripts/store-images.py` rebuilds `store/screenshots/` and `store/promo/` from captures in `store/raw/` (not committed).
+
 ## Credits
 
 The Google domain list and the 30 translations to be reused in week 2 come from View Image © 2019–2023 Joshua Butt, MIT License.

@@ -33,4 +33,4 @@ If this policy changes, the new version will be published at this address with a
 
 ## Contact
 
-Questions: open an issue at the project's support page, or email the developer address shown on the extension's store listing.
+Questions: open an issue at https://github.com/tharindukw96/view-image-next/issues, or email the developer address shown on the extension's store listing.

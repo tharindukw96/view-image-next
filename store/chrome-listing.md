@@ -64,8 +64,8 @@ Originally is an independent project. It is not affiliated with, endorsed by, or
 - Small promo tile (440×280): `store/promo/small-tile.png`
 
 **Additional fields**
-- Homepage URL: *(public support page — see README "Release")*
-- Support URL: *(same page, or the GitHub issues page if the repo is public)*
+- Homepage URL: https://github.com/tharindukw96/view-image-next
+- Support URL: https://github.com/tharindukw96/view-image-next/issues
 
 ---
 
@@ -96,7 +96,7 @@ Tick none of the data types. Then certify all three statements:
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
 **Privacy policy URL**
-*(public URL of `store/privacy-policy.md` — see README "Release")*
+https://github.com/tharindukw96/view-image-next/blob/main/store/privacy-policy.md
 
 ---
 
