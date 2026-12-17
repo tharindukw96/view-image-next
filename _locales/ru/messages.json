@@ -1,0 +1,26 @@
+{
+    "searchImage": {
+        "message": "Поиск по картинке",
+        "description": "Button leads to Google's Search by Image page."
+    },
+    "viewImage": {
+        "message": "Открыть в полном размере",
+        "description": "Button for viewing image."
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "message": "Открывать \"Открыть в полном размере\" в новой вкладке:",
+        "description": "Settings toggle which causes images to open in new tab."
+    },
+    "settingsToggle_NewTab_searchByImage": {
+        "message": "Открывать \"Поиск по картинке\" в новой вкладке:",
+        "description": "Settings toggle which causes the search by image page to open in new tab."
+    },
+    "settingsToggle_buttonText": {
+        "message": "Вручную назначить названия кнопок:",
+        "description": "Settings toggle enables manually set text for buttons rather than locale."
+    },
+    "resetButton": {
+        "message": "Восстановить по умолчанию",
+        "description": "Text displayed on reset button."
+    }
+}

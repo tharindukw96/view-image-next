@@ -1,0 +1,30 @@
+{
+    "searchImage": {
+        "message": "Ricerca tramite immagine",
+        "description": "Button leads to Google's Search by Image page."
+    },
+    "viewImage": {
+        "message": "Visualizza immagine",
+        "description": "Button for viewing image."
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "message": "Apri \"Visualizza immagine\" in una nuova scheda:",
+        "description": "Settings toggle which causes images to open in new tab."
+    },
+    "settingsToggle_NewTab_searchByImage": {
+        "message": "Apri \"Ricerca tramite immagine\" in una nuova scheda:",
+        "description": "Settings toggle which causes the search by image page to open in new tab."
+    },
+    "settingsToggle_noReferrer": {
+        "message": "Nascondi il referente del sito web quando fai clic su \"Visualizza immagine\":",
+        "description": "Settings toggle which toggles rel='noreferrer' on the \"View Image\" button."
+    },
+    "settingsToggle_buttonText": {
+        "message": "Personalizza il testo del pulsante:",
+        "description": "Settings toggle enables manually set text for buttons rather than locale."
+    },
+    "resetButton": {
+        "message": "Ripristina",
+        "description": "Text displayed on reset button."
+    }
+}

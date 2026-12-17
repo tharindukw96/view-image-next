@@ -1,0 +1,90 @@
+{
+    "searchImage": {
+        "message": "Search by image",
+        "description": "Button leads to Google's Search by Image page."
+    },
+    "viewImage": {
+        "message": "View image",
+        "description": "Button for viewing image."
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "message": "Open \"View image\" in a new tab:",
+        "description": "Settings toggle which causes images to open in new tab."
+    },
+    "settingsToggle_NewTab_searchByImage": {
+        "message": "Open \"Search by image\" in a new tab:",
+        "description": "Settings toggle which causes the search by image page to open in new tab."
+    },
+    "settingsToggle_noReferrer": {
+        "message": "Hide referrer from website when clicking \"View Image\":",
+        "description": "Settings toggle which toggles rel='noreferrer' on the \"View Image\" button."
+    },
+    "settingsToggle_buttonText": {
+        "message": "Manually set button text:",
+        "description": "Settings toggle enables manually set text for buttons rather than locale."
+    },
+    "resetButton": {
+        "message": "Reset",
+        "description": "Text displayed on reset button."
+    },
+    "noImage": {
+        "message": "No full-size image found",
+        "description": "Tooltip on the disabled View image button."
+    },
+    "settingsTitle": {
+        "message": "View Image (next) settings",
+        "description": "Options page title."
+    },
+    "settingsSection_buttons": {
+        "message": "Buttons",
+        "description": "Options section heading."
+    },
+    "settingsSection_behaviour": {
+        "message": "Opening links",
+        "description": "Options section heading."
+    },
+    "settingsSection_language": {
+        "message": "Language",
+        "description": "Options section heading."
+    },
+    "settingsToggle_showViewButton": {
+        "message": "Show \"View image\" button:",
+        "description": "Settings toggle."
+    },
+    "settingsToggle_showSearchButton": {
+        "message": "Show \"Search by image\" button:",
+        "description": "Settings toggle."
+    },
+    "settingsToggle_showSize": {
+        "message": "Show image size on the \"View image\" button:",
+        "description": "Settings toggle."
+    },
+    "settingsToggle_searchUsesThumbnail": {
+        "message": "\"Search by image\" uses Google's thumbnail (works even when the original link is dead):",
+        "description": "Settings toggle."
+    },
+    "settingsLabel_labelLanguage": {
+        "message": "Button language:",
+        "description": "Settings select label."
+    },
+    "settingsOption_languagePage": {
+        "message": "Same as the Google page",
+        "description": "Settings select option."
+    },
+    "settingsOption_languageBrowser": {
+        "message": "Same as the browser",
+        "description": "Settings select option."
+    },
+    "settingsLabel_viewText": {
+        "message": "\"View image\" text:",
+        "description": "Custom button text input."
+    },
+    "settingsLabel_searchText": {
+        "message": "\"Search by image\" text:",
+        "description": "Custom button text input."
+    },
+    "settingsSaved": {
+        "message": "Saved",
+        "description": "Shown after a setting is saved."
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "searchImage": {
+        "message": "Bildersuche",
+        "description": "Button leads to Google's Search by Image page."
+    },
+    "viewImage": {
+        "message": "Bild ansehen",
+        "description": "Button for viewing image."
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "message": "Bild in einem neuen Tab öffnen",
+        "description": "Settings toggle which causes images to open in new tab."
+    },
+    "settingsToggle_NewTab_searchByImage": {
+        "message": "\"Bildersuche\" in einem neuen Tab öffnen",
+        "description": "Settings toggle which causes the search by image page to open in new tab."
+    },
+    "settingsToggle_buttonText": {
+        "message": "Texte der Schaltflächen bearbeiten:",
+        "description": "Settings toggle enables manually set text for buttons rather than locale."
+    },
+    "resetButton": {
+        "message": "Zurücksetzen",
+        "description": "Text displayed on reset button."
+    },
+    "legalNote": {
+        "message": "Die GitHub-Logo un eingetragene Marken von Github, Inc.",
+        "description": "Legal note for Github trademark."
+    }
+}

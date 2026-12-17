@@ -1,0 +1,26 @@
+{
+    "resetButton": {
+        "description": "Text displayed on reset button.",
+        "message": "Nulstil"
+    },
+    "searchImage": {
+        "description": "Button leads to Google's Search by Image page.",
+        "message": "Søg efter billede"
+    },
+    "settingsToggle_NewTab_searchByImage": {
+        "description": "Settings toggle which causes the search by image page to open in new tab.",
+        "message": "Åbn \"Søg efter billede\" i et nyt faneblad:"
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "description": "Settings toggle which causes images to open in new tab.",
+        "message": "Åbn \"Vis billede\" i et nyt faneblad:"
+    },
+    "settingsToggle_buttonText": {
+        "description": "Settings toggle enables manually set text for buttons rather than locale.",
+        "message": "Vælg teksten på knapperne manuelt:"
+    },
+    "viewImage": {
+        "description": "Button for viewing image.",
+        "message": "Vis billede"
+    }
+}

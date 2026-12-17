@@ -1,0 +1,18 @@
+{
+    "searchImage": {
+        "message": "Sök med bild",
+        "description": "Button leads to google, search by image page."
+    },
+    "viewImage": {
+        "message": "Visa originalbilden",
+        "description": "Button for viewing image."
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "message": "Öppna bilder i en ny flik:",
+        "description": "Settings toggle which causes images to open in new tab."
+    },
+    "resetButton": {
+        "message": "Återställ",
+        "description": "Text displayed on reset button."
+    }
+}

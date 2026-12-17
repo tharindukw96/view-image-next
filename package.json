@@ -1,11 +1,13 @@
 {
   "name": "view-image-next",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "description": "Rewrite of the View Image extension for Google Images",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "manifest": "node scripts/build-manifest.js",
-    "build": "node scripts/build-manifest.js && node tools/build-live-check.js"
+    "build": "node scripts/build-manifest.js && node tools/build-live-check.js",
+    "build:dev": "node scripts/build-manifest.js --dev",
+    "package": "node scripts/build-manifest.js && python3 scripts/package.py",
+    "icons": "python3 scripts/make-icons.py"
   },
   "keywords": [],
   "author": "",

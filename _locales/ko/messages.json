@@ -1,0 +1,26 @@
+{
+    "searchImage": {
+        "message": "이미지로 검색",
+        "description": "Button leads to Google's Search by Image page."
+    },
+    "viewImage": {
+        "message": "이미지 보기",
+        "description": "Button for viewing image."
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "message": "새 탭에서 \"이미지 보기\" 열기:",
+        "description": "Settings toggle which causes images to open in new tab."
+    },
+    "settingsToggle_NewTab_searchByImage": {
+        "message": "새 탭에서 \"이미지로 검색\" 열기:",
+        "description": "Settings toggle which causes the search by image page to open in new tab."
+    },
+    "settingsToggle_buttonText": {
+        "message": "수동으로 버튼 텍스트 설정:",
+        "description": "Settings toggle enables manually set text for buttons rather than locale."
+    },
+    "resetButton": {
+        "message": "초기화",
+        "description": "Text displayed on reset button."
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "searchImage": {
+        "message": "Vyhľadať podľa obrázku",
+        "description": "Button leads to google, search by image page."
+    },
+    "viewImage": {
+        "message": "Zobraziť obrázok",
+        "description": "Button for viewing image."
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "message": "Otvoriť obrázok na novej karte:",
+        "description": "Settings toggle which causes images to open in new tab."
+    },
+    "resetButton": {
+        "message": "Obnoviť",
+        "description": "Text displayed on reset button."
+    }
+}

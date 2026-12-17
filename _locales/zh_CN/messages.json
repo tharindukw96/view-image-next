@@ -1,0 +1,30 @@
+{
+    "searchImage": {
+        "message": "以图搜图",
+        "description": "Button leads to Google's Search by Image page."
+    },
+    "viewImage": {
+        "message": "查看图片",
+        "description": "Button for viewing image."
+    },
+    "settingsToggle_NewTab_viewImage": {
+        "message": "在新标签页打开“查看图片”:",
+        "description": "Settings toggle which causes images to open in new tab."
+    },
+    "settingsToggle_NewTab_searchByImage": {
+        "message": "在新标签页打开“以图搜图”:",
+        "description": "Settings toggle which causes the search by image page to open in new tab."
+    },
+    "settingsToggle_noReferrer": {
+        "message": "点击“查看图片”时不携带 referrer",
+        "description": "Settings toggle which toggles rel='noreferrer' on the \"View Image\" button."
+    },
+    "settingsToggle_buttonText": {
+        "message": "自定义按钮文字:",
+        "description": "Settings toggle enables manually set text for buttons rather than locale."
+    },
+    "resetButton": {
+        "message": "重置",
+        "description": "Text displayed on reset button."
+    }
+}

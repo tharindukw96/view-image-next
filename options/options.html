@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title data-i18n="settingsTitle">View Image (next) settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1 data-i18n="settingsTitle">View Image (next) settings</h1>
+
+  <section>
+    <h2 data-i18n="settingsSection_buttons">Buttons</h2>
+    <label class="row"><span data-i18n="settingsToggle_showViewButton">Show "View image" button:</span><input type="checkbox" name="showViewButton"></label>
+    <label class="row"><span data-i18n="settingsToggle_showSize">Show image size on the "View image" button:</span><input type="checkbox" name="showSize"></label>
+    <label class="row"><span data-i18n="settingsToggle_showSearchButton">Show "Search by image" button:</span><input type="checkbox" name="showSearchButton"></label>
+    <label class="row"><span data-i18n="settingsToggle_searchUsesThumbnail">"Search by image" uses Google's thumbnail:</span><input type="checkbox" name="searchUsesThumbnail"></label>
+  </section>
+
+  <section>
+    <h2 data-i18n="settingsSection_behaviour">Opening links</h2>
+    <label class="row"><span data-i18n="settingsToggle_NewTab_viewImage">Open "View image" in a new tab:</span><input type="checkbox" name="openInNewTab"></label>
+    <label class="row"><span data-i18n="settingsToggle_NewTab_searchByImage">Open "Search by image" in a new tab:</span><input type="checkbox" name="searchInNewTab"></label>
+    <label class="row"><span data-i18n="settingsToggle_noReferrer">Hide referrer from website when clicking "View image":</span><input type="checkbox" name="noReferrer"></label>
+  </section>
+
+  <section>
+    <h2 data-i18n="settingsSection_language">Language</h2>
+    <label class="row"><span data-i18n="settingsLabel_labelLanguage">Button language:</span>
+      <select name="labelLanguage">
+        <option value="page" data-i18n="settingsOption_languagePage">Same as the Google page</option>
+        <option value="browser" data-i18n="settingsOption_languageBrowser">Same as the browser</option>
+      </select>
+    </label>
+    <label class="row stack"><span data-i18n="settingsLabel_viewText">"View image" text:</span><input type="text" name="viewButtonText" maxlength="40"></label>
+    <label class="row stack"><span data-i18n="settingsLabel_searchText">"Search by image" text:</span><input type="text" name="searchButtonText" maxlength="40"></label>
+  </section>
+
+  <footer>
+    <button type="button" id="reset" data-i18n="resetButton">Reset</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </footer>
+</main>
+<script src="../src/defaults.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
