@@ -114,16 +114,21 @@
             theme.radius = s.borderRadius;
             theme.font = s.fontFamily;
         }
-        // Share / Save: buttons with a text label (icon-only ones have none).
-        // Google may paint the fill on the button or on an element inside it.
+        // Share / Save: the widest filled buttons with a text label. (Small
+        // overlay buttons on the photo, like "Search inside image", are
+        // translucent black and must not win.) Google may paint the fill on
+        // the button or on an element inside it.
+        let best = null, bestW = -1;
         for (const b of panel.querySelectorAll('button, [role="button"]')) {
             if (b.closest('[data-docid]') || !(b.textContent || '').trim()) continue;
             const filled = [b, ...b.querySelectorAll('*')].find(e => !isTransparent(cs(e).backgroundColor));
-            if (filled) {
-                theme.secondaryBg = cs(filled).backgroundColor;
-                theme.secondaryFg = cs(b).color;
-                break;
-            }
+            if (!filled) continue;
+            const w = b.getBoundingClientRect().width || 0;
+            if (w > bestW) { bestW = w; best = { bg: cs(filled).backgroundColor, fg: cs(b).color }; }
+        }
+        if (best) {
+            theme.secondaryBg = best.bg;
+            theme.secondaryFg = best.fg;
         }
         const text = panel.querySelector('h1, [role="heading"]');
         if (text) theme.mutedFg = cs(text).color;
