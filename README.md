@@ -103,6 +103,8 @@ npm run build        # regenerates manifest.json, dist/firefox/ and tools/live-c
 
 Run `npm install` and `npm run build` once after cloning: `manifest.json`, `bundle/` and `dist/` are generated and not committed. While developing in Chrome, use `npm run build:dev` instead: after a rebuild, reloading a Google page makes the unpacked extension reload itself.
 
+**Firefox check:** `npm run lint:firefox` runs Mozilla's add-on checker (`web-ext lint`), the same one addons.mozilla.org runs on upload. Current result: 0 errors, 0 warnings, 0 notices.
+
 **Store packages:** `npm run package` writes `dist/view-image-next-<version>-chrome.zip` (Chrome Web Store, Edge Add-ons) and `-firefox.zip` (addons.mozilla.org).
 
 **Load in Chrome:** go to `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and pick this folder. After `npm run build`, click reload on the extension.

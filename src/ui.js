@@ -19,8 +19,24 @@
     'use strict';
 
     const HOST_TAG = 'view-image-next';
-    const ICON_IMAGE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V5h14v14zm-5.04-6.71-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71z"/></svg>';
-    const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 0 1 5.16 10.45l5.2 5.2-1.42 1.41-5.2-5.2A6.5 6.5 0 1 1 9.5 3zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg>';
+    // Material icons as path data, built with DOM calls (Firefox review
+    // flags HTML string assignment, even for constants).
+    const ICON_IMAGE = 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V5h14v14zm-5.04-6.71-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71z';
+    const ICON_SEARCH = 'M9.5 3a6.5 6.5 0 0 1 5.16 10.45l5.2 5.2-1.42 1.41-5.2-5.2A6.5 6.5 0 1 1 9.5 3zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z';
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function icon(doc, d) {
+        const svg = doc.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', '18');
+        svg.setAttribute('height', '18');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = doc.createElementNS(SVG_NS, 'path');
+        path.setAttribute('fill', 'currentColor');
+        path.setAttribute('d', d);
+        svg.appendChild(path);
+        return svg;
+    }
 
     const DEFAULT_OPTIONS = root.ViewImageDefaults || (typeof require === 'function' ? require('./defaults.js') : {});
 
@@ -207,7 +223,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
         const t = (env && env.t) || ((k) => ({ viewImage: 'View image', searchImage: 'Search by image', noImage: 'No full-size image found' })[k]);
         const sr = host.shadowRoot;
-        sr.innerHTML = '';
+        while (sr.firstChild) sr.removeChild(sr.firstChild);
         const style = doc.createElement('style');
         style.textContent = CSS;
         sr.appendChild(style);
@@ -219,7 +235,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
             const a = doc.createElement('a');
             a.className = 'view';
             a.setAttribute('part', 'view-button');
-            a.innerHTML = ICON_IMAGE;
+            a.appendChild(icon(doc, ICON_IMAGE));
             const label = doc.createElement('span');
             label.textContent = o.viewButtonText || t('viewImage');
             a.appendChild(label);
@@ -245,7 +261,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
             const a = doc.createElement('a');
             a.className = 'search';
             a.setAttribute('part', 'search-button');
-            a.innerHTML = ICON_SEARCH;
+            a.appendChild(icon(doc, ICON_SEARCH));
             const label = doc.createElement('span');
             label.textContent = o.searchButtonText || t('searchImage');
             a.appendChild(label);

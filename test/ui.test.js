@@ -167,3 +167,12 @@ test('secondary colour found when Google paints it on an inner element', () => {
     render(doc);
     assert.equal(doc.querySelector(UI.HOST_TAG).style.getPropertyValue('--vin-secondary-bg'), 'rgb(1, 2, 3)');
 });
+
+test('icons are real SVG elements (no innerHTML, for Firefox review)', () => {
+    const doc = panelDoc();
+    render(doc);
+    const svg = sr(doc).querySelector('a.view svg');
+    assert.equal(svg.namespaceURI, 'http://www.w3.org/2000/svg');
+    assert.ok(svg.querySelector('path').getAttribute('d').startsWith('M19 3H5'));
+    assert.ok(!require('fs').readFileSync(require('path').join(__dirname, '../src/ui.js'), 'utf8').includes('innerHTML'));
+});

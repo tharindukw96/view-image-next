@@ -64,7 +64,12 @@ fs.writeFileSync(path.join(root, 'manifest.json'), JSON.stringify(manifest, null
 // Firefox: needs an add-on id; "world": "MAIN" content scripts need Firefox 128+.
 // The dev reloader is Chrome-only (Firefox reloads from about:debugging).
 const ff = Object.assign({}, manifest, {
-    browser_specific_settings: { gecko: { id: 'view-image-next@example.org', strict_min_version: '128.0' } }
+    browser_specific_settings: { gecko: {
+        id: 'view-image-next@example.org',
+        strict_min_version: '128.0',
+        // Firefox's data-collection disclosure: this add-on collects nothing.
+        data_collection_permissions: { required: ['none'] }
+    } }
 });
 delete ff.background;
 delete ff.version_name;

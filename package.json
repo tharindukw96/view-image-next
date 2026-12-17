@@ -7,7 +7,8 @@
     "build": "node scripts/build-manifest.js && node tools/build-live-check.js",
     "build:dev": "node scripts/build-manifest.js --dev",
     "package": "node scripts/build-manifest.js && python3 scripts/package.py",
-    "icons": "python3 scripts/make-icons.py"
+    "icons": "python3 scripts/make-icons.py",
+    "lint:firefox": "npm run package && npx -y web-ext@8 lint --source-dir dist/firefox --no-config-discovery"
   },
   "keywords": [],
   "author": "",
