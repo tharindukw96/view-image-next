@@ -164,7 +164,8 @@
     function devReloadCheck() {
         try {
             if (ext && ext.runtime && ext.runtime.getManifest && ext.runtime.getManifest().version_name === 'dev') {
-                ext.runtime.sendMessage({ type: 'vin-dev-check' }, function () { void (ext.runtime.lastError); });
+                const buildId = typeof VIN_BUILD_ID !== 'undefined' ? VIN_BUILD_ID : '';
+                ext.runtime.sendMessage({ type: 'vin-dev-check', buildId: buildId }, function () { void (ext.runtime.lastError); });
             }
         } catch (e) { /* not a dev build */ }
     }

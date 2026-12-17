@@ -30,11 +30,14 @@ const bundles = {
     'bundle/content.js': ['finder.js', 'defaults.js', 'strings.js', 'ui.js', 'content.js']
 };
 if (dev) bundles['bundle/dev-reload.js'] = ['dev-reload.js'];
+const buildId = String(Date.now());
 fs.mkdirSync(path.join(root, 'bundle'), { recursive: true });
 for (const [out, parts] of Object.entries(bundles)) {
-    fs.writeFileSync(path.join(root, out), header + parts.map(read).join('\n'));
+    // The content bundle knows which build it is (used by the dev reloader).
+    const prefix = out === 'bundle/content.js' ? 'var VIN_BUILD_ID = ' + JSON.stringify(buildId) + ';\n' : '';
+    fs.writeFileSync(path.join(root, out), header + prefix + parts.map(read).join('\n'));
 }
-fs.writeFileSync(path.join(root, 'bundle', 'build-id.txt'), String(Date.now()));
+fs.writeFileSync(path.join(root, 'bundle', 'build-id.txt'), buildId);
 
 const icons = { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' };
 const manifest = {
