@@ -158,3 +158,12 @@ test('locale picking', () => {
     assert.equal(S.translator('de')('searchImage'), 'Bildersuche');
     assert.equal(S.translator('ja')('noImage'), 'No full-size image found', 'missing keys fall back to English');
 });
+
+test('secondary colour found when Google paints it on an inner element', () => {
+    const doc = panelDoc();
+    const share = doc.querySelector('#actions button');
+    share.removeAttribute('style');
+    share.innerHTML = '<span style="background-color: rgb(1, 2, 3)">Share</span>';
+    render(doc);
+    assert.equal(doc.querySelector(UI.HOST_TAG).style.getPropertyValue('--vin-secondary-bg'), 'rgb(1, 2, 3)');
+});

@@ -50,8 +50,10 @@
         }
     }
 
+    // No usable fill: empty, transparent, or a system colour keyword such as
+    // 'buttonface' (browser default, not Google's design).
     function isTransparent(c) {
-        return !c || c === 'transparent' || /rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(c);
+        return !c || c === 'transparent' || /rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(c) || !/^(rgb|hsl|#)/i.test(c);
     }
 
     // Google's Visit button: an external link opening in a new tab, short
@@ -112,13 +114,14 @@
             theme.radius = s.borderRadius;
             theme.font = s.fontFamily;
         }
+        // Share / Save: buttons with a text label (icon-only ones have none).
+        // Google may paint the fill on the button or on an element inside it.
         for (const b of panel.querySelectorAll('button, [role="button"]')) {
-            if (b.closest('[data-docid]')) continue;
-            const s = cs(b);
-            // Share / Save: filled buttons with a text label (icon-only ones have none).
-            if (!isTransparent(s.backgroundColor) && (b.textContent || '').trim().length > 0) {
-                theme.secondaryBg = s.backgroundColor;
-                theme.secondaryFg = s.color;
+            if (b.closest('[data-docid]') || !(b.textContent || '').trim()) continue;
+            const filled = [b, ...b.querySelectorAll('*')].find(e => !isTransparent(cs(e).backgroundColor));
+            if (filled) {
+                theme.secondaryBg = cs(filled).backgroundColor;
+                theme.secondaryFg = cs(b).color;
                 break;
             }
         }

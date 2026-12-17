@@ -58,6 +58,7 @@
         root.setAttribute('data-vin-resolved', String(resolved));
         root.setAttribute('data-vin-panel', panel ? [panel.docid, panel.result.source, panel.result.width + 'x' + panel.result.height, panel.result.url ? 'url' : 'no-url'].join('|') : '');
         if (rendered) root.setAttribute('data-vin-ui', rendered.action + (rendered.placement ? '|' + rendered.placement : ''));
+        try { root.setAttribute('data-vin-ext', ext.runtime.id + '|' + (ext.runtime.getManifest().version_name || ext.runtime.getManifest().version)); } catch (e) { /* ignore */ }
         let badge = document.getElementById('vin-debug-badge');
         if (!badge && document.body) {
             badge = document.createElement('div');

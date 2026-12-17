@@ -77,7 +77,7 @@ npm test             # unit tests (+ real captures in test/captures/)
 npm run build        # regenerates manifest.json, dist/firefox/ and tools/live-check.js
 ```
 
-Run `npm install` and `npm run build` once after cloning: `bundle/` and `dist/` are generated and not committed.
+Run `npm install` and `npm run build` once after cloning: `manifest.json`, `bundle/` and `dist/` are generated and not committed. While developing in Chrome, use `npm run build:dev` instead: after a rebuild, reloading a Google page makes the unpacked extension reload itself.
 
 **Load in Chrome:** go to `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and pick this folder. After `npm run build`, click reload on the extension.
 
