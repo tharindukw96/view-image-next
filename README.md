@@ -2,7 +2,31 @@
 
 A rewrite of the abandoned [View Image](https://github.com/bijij/ViewImage) extension for Google Images.
 
-**Status: week 1 done.** The URL finder works and is tested, both as console checks and as the installed extension in Chrome and Firefox. The button UI comes in week 2.
+**Status: week 2 done.** The View image button works in Chrome and Firefox. Week 1 built the URL finder; week 2 added the button row, Search by image, the size label, settings, translations and store packages.
+
+## What it does
+
+When you open an image on Google Images, a row appears under the title:
+
+**[ View image · 1,200 × 675 ]  [ Search by image ]**
+
+- **View image** opens the full-size original. It never downloads (#261) and never opens a thumbnail or blank page (#207).
+- **The size** comes from Google's own data, so it's shown before the image loads (#211, #201, #189).
+- **Search by image** opens Google Lens on the original. If no original is found, it uses Google's thumbnail, which also works for dead links (#150, #252, #225).
+- **Colours and shape** are copied from Google's own Visit, Share and Save buttons, so the row fits light and dark mode. It lives in a shadow root, so Google's CSS can't break it.
+- **Placement:** after the row with Google's Visit button. If that's missing, after the preview image. Otherwise at the top of the preview.
+- **Updates itself** when you move to another image or Google redraws the preview.
+- **Labels** follow the Google page's language: 27 languages from the original extension, plus Arabic. The Swedish and German labels are fixed.
+
+**Settings** (toolbar icon, or the extension's options):
+- Show "View image", show the size, show "Search by image"
+- Search by image uses Google's thumbnail
+- Open either button in a new tab
+- Hide the referrer
+- Button language: the Google page's or the browser's
+- Custom button text
+
+Changes apply immediately, even to an open preview.
 
 ## How it finds the original image
 
@@ -78,6 +102,8 @@ npm run build        # regenerates manifest.json, dist/firefox/ and tools/live-c
 ```
 
 Run `npm install` and `npm run build` once after cloning: `manifest.json`, `bundle/` and `dist/` are generated and not committed. While developing in Chrome, use `npm run build:dev` instead: after a rebuild, reloading a Google page makes the unpacked extension reload itself.
+
+**Store packages:** `npm run package` writes `dist/view-image-next-<version>-chrome.zip` (Chrome Web Store, Edge Add-ons) and `-firefox.zip` (addons.mozilla.org).
 
 **Load in Chrome:** go to `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and pick this folder. After `npm run build`, click reload on the extension.
 
